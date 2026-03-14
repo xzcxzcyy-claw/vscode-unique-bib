@@ -22,7 +22,7 @@ export function normalizeTitle(str: string): string {
     return str
         .toLowerCase()
         .replace(/[{}\\]/g, '')           // 移除 LaTeX 大括号和反斜杠
-        .replace(/[^\w\s]/g, ' ')          // 标点替换为空格
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')  // 标点替换为空格（支持 Unicode）
         .replace(/\s+/g, ' ')              // 压缩多个空格
         .trim();
 }
